@@ -131,7 +131,7 @@ h2{margin:0 0 10px;font-size:26px;color:#d9482b}
       <button data-p="records"><span>🏆</span>Récords</button>
       <button data-p="settings"><span>⚙️</span>Ajustes</button>
     </div>
-    <div class="ver">v3.1</div>
+    <div class="ver">v3.2</div>
   </div>
 </div>
 
@@ -1340,7 +1340,7 @@ const up=e=>{pressed=false;fing=null;relPrev=null;stick=null;if(SV.set.ctrl==='o
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&SV.set.ctrl==='offset')tgt=null});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('resize',()=>{resize();if(G&&G.state==='menu')showMenu()});
+addEventListener('resize',()=>{resize();const ae=document.activeElement;if(G&&G.state==='menu'&&$('panel').classList.contains('hidden')&&!(ae&&ae.tagName==='INPUT'))showMenu()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.state==='play'){save();setPause(true)}});
 
 /* ---------- bucle ---------- */
